@@ -95,6 +95,16 @@ them skip for missing locales or IPv6), including the 25 move and incomplete-dir
 which also pass repeated 15 times. Two of those are new for the downloading case, and
 one of them fails if `close_torrent_files()` stops flushing the cache.
 
+## Status while moving
+
+During a background move the torrent is already done and running, so its activity is
+Seed, and RPC used to report status 6 (seeding) with `downloadDir` at the destination
+while the copy was still writing. Sonarr and Radarr treat a seeding torrent as finished
+and imported half-copied files (two episodes landed truncated on 2026-11-22). Since
+4.1.4-5, `tr_torrent::stats()` reports status 4 (downloading) while a move is in flight
+and Seed once it finishes. Only the reported status changes; queueing still uses the
+real activity.
+
 ## Docker image (linuxserver base)
 
 `Dockerfile` builds the daemon on Alpine with the same flags as Alpine's own package
@@ -105,7 +115,7 @@ existing linuxserver container: same s6 setup, PUID/PGID, volumes and config.
 ```sh
 cd asyncmove
 ./prepare-source.sh                 # exports this branch + submodules to transmission-src.tar
-docker build -t local/transmission-asyncmove:4.1.4-4 .
+docker build -t local/transmission-asyncmove:4.1.4-5 .
 ```
 
 The pinned base is arm64 (`linux/arm64`); for amd64, set `--build-arg BASE=` to the
@@ -121,7 +131,8 @@ retired in favour of stock. The full diff against stock: `git diff 4.1.4 async-m
 
 | branch | upstream tag | linuxserver base (arm64 digest) | image tag | status |
 |--------|--------------|---------------------------------|-----------|--------|
-| `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-4` | current: same daemon as 4.1.4-2, rebuilt 2026-11-22 on linuxserver's refreshed base (OS packages) |
+| `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-5` | current: reports status Download, not Seed, while a completion move is copying (2026-11-22) |
+| `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-4` | previous: same daemon as 4.1.4-2, rebuilt 2026-11-22 on linuxserver's refreshed base (OS packages); kept for rollback |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls369, `sha256:3510e0a7b8da…` | `local/transmission-asyncmove:4.1.4-3` | previous: rebuilt 2026-11-15; kept for rollback |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls367, `sha256:48ef9dd6e3d7…` | `local/transmission-asyncmove:4.1.4-2` | retired 2026-11-22: with the downloading-move fix; tested 2026-11-01 |
 | `async-move-4.1.4` at `5e572ea0f` | 4.1.4 | 4.1.4-r0-ls367, same digest | `local/transmission-asyncmove:4.1.4` | previous: PR backport only; kept for rollback |
