@@ -7,10 +7,10 @@
 #   ./prepare-source.sh
 #   docker build -t local/transmission-asyncmove:4.1.4 .
 
-# lscr.io/linuxserver/transmission:4.1.4-r0-ls367, built 2026-10-30, Alpine edge:
-# the linux/arm64 manifest of index sha256:5b3c27a96c8a37c878a525ebf377a32032c3a3acfe845ecaa7c3eb10b09c2caa
-# (amd64 manifest: sha256:ad85dbef853a8fb5318898023c9c2be88a982d26c4e4dfca02a18095ac3113c9).
-ARG BASE=lscr.io/linuxserver/transmission@sha256:3510e0a7b8dad05e5958deb867ca888b8984c86cf64ae7b59833b41cb0627757
+# lscr.io/linuxserver/transmission:4.1.4-r0-ls370, built 2026-11-17, Alpine edge:
+# the linux/arm64 manifest of index sha256:5baf08cd73a566699f35baad3c4a84ba7d7057220566c5fb29969bf2292dc2ff
+# (amd64 manifest: sha256:34f582d754b2f22254ec08c9c56b94f06e2eb66b86cbfea81fda01112fcd4b31).
+ARG BASE=lscr.io/linuxserver/transmission@sha256:e0eb9f3a56e5e5fa8204e3012e8f1b65d69a852139e8e6f6df3c76b09ea3603d
 
 # ---------------------------------------------------------------------------
 # builder: the same image, so musl, libstdc++, curl, libevent, libdeflate,
