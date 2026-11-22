@@ -1295,7 +1295,12 @@ tr_stat tr_torrent::stats() const
     auto const now_sec = tr_time();
 
     auto const swarm_stats = this->swarm != nullptr ? tr_swarmGetStats(this->swarm) : tr_swarm_stats{};
-    auto const activity = this->activity();
+    // While a completion move is still copying the files to download_dir, the
+    // torrent is done and running, so activity() says Seed. Report Download
+    // instead: RPC clients such as Sonarr and Radarr treat a seeding torrent
+    // as finished and would import a file that is still being written.
+    // Only the reported status changes; queueing still uses activity().
+    auto const activity = is_moving() && this->activity() == TR_STATUS_SEED ? TR_STATUS_DOWNLOAD : this->activity();
     auto const idle_seconds = this->idle_seconds(now_sec);
 
     auto stats = tr_stat{};
