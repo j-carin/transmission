@@ -1,3 +1,40 @@
+# Async-move transmission image 4.1.4-5: status while a completion move copies (2026-11-22)
+
+## The change
+
+Commit `754e71a0e` on `async-move-4.1.4`, one line in `tr_torrent::stats()`: while `is_moving()` and `activity()` is Seed, the reported status is Download (4) instead of Seed (6). Queueing and session counts still read `activity()`.
+
+Why: during a background completion move the torrent is done and running, so RPC said seeding (status 6, `leftUntilDone` 0, `downloadDir` already the destination) while the copy was still writing. Sonarr and Radarr mark a seeding torrent Completed and import it. On 2026-11-22 Sonarr imported Pluribus S01E07 and S01E08 mid-move and kept truncated copies (2.91 of 3.94 GB, 0.62 of 3.71 GB); five Radarr imports on 11-08 and 11-14 failed with "File copy incomplete" for the same reason. Stock Transmission never showed this because its synchronous copy blocks RPC until the move is done.
+
+## Unit tests (host build, gcc 13, RelWithDebInfo, fresh build dir)
+
+- `libtransmission-test --gtest_filter='*Move*:*IncompleteDir*'`: 25 tests from 4 suites, 25 passed.
+- Full `ctest`: 629 run, 0 failed (640 listed, 11 disabled upstream; the skipped ones are the usual locale and IPv6 self-skips).
+
+## Live test: a real completion move onto the rclone mount
+
+`status_move_run.sh` + `status_move_poll.py` + `mini_tracker.py`. Throwaway tracker, seeder and leecher on a bridge network. The leecher has `incomplete-dir-enabled` with `/downloads/incomplete` on local disk and `/downloads/complete` on the `bigbox-media` mount (`complete/_pluribus-movetest`), the same layout as the live container. One 1 GiB random file, 256 pieces of 4 MiB. The poller reads `torrent-get` every 0.5 s alongside the destination file's size on the host.
+
+| | 4.1.4-4 | 4.1.4-5 |
+|---|---|---|
+| samples at 100% with the destination file incomplete | 33 (about 17 s) | 33 (about 17 s) |
+| RPC status in those samples | **6 (seeding)** | **4 (downloading)** |
+| first status 6 | 44.6 s, destination 0 bytes | 65.5 s, the same sample the destination reached 1 GiB |
+| destination file | byte-identical to the original | byte-identical to the original |
+
+Results: `results/status-move-old-4.1.4-4.json`, `results/status-move-new-4.1.4-5.json`.
+
+## Image and deploy
+
+- Tags: `local/transmission-asyncmove:4.1.4-5` and `:4.1.4-5-754e71a0e`, image ID `sha256:e7788a30d86e`; same Dockerfile and base as 4.1.4-4 (ls370). `--version` prints `transmission-daemon 4.1.4 (a6d907d9ea)`.
+- Deployed 2026-11-22 with no torrent downloading or moving: healthy, VPN exit IP not the host's, 180 torrents present and none errored, Sonarr and Radarr download-client tests pass. `:4.1.4-4` and `:4.1.4-3` kept for rollback.
+
+## Cleanup
+
+Throwaway containers and the `pmtest` network removed; `/mnt/block/pluribus-movetest`, `complete/_pluribus-movetest` and the host build directory deleted. The live container was only recreated with the new tag.
+
+---
+
 # Async-move transmission image 4.1.4-2: moving a torrent that is still downloading (2026-11-01)
 
 ## The change
