@@ -1,6 +1,6 @@
-# Transmission 4.1.4 with background completion moves
+# Transmission 4.1.5 with background completion moves
 
-This branch is stock Transmission **4.1.4** plus a backport of upstream PR
+This branch is stock Transmission **4.1.5** plus a backport of upstream PR
 [#8875](https://github.com/transmission/transmission/pull/8875) ("relocate completed
 torrents on a background thread", by Daniel Altamirano), plus one fix of ours that
 makes a manual move of a torrent that is still downloading safe (see below). Nothing
@@ -43,7 +43,7 @@ Full method and per-poll data: [`TEST_RESULTS.md`](TEST_RESULTS.md), [`results/`
 The two backport commits are cherry-picked with their original authorship. Their changes in
 `torrent.cc`, `torrent.h`, `session.cc` and `session.h` are identical to the PR, and
 `libtransmission/move.cc` is byte-identical. Adapting to 4.1.x (done on 4.1.3; the
-same two commits cherry-picked onto 4.1.4 without conflicts) meant:
+same two commits cherry-picked onto 4.1.4 and 4.1.5 without conflicts) meant:
 
 - `torrent.cc`: 4.1.3 uses `doomed_.emit(tor)` where `main` has `doomed_(tor)`; the PR's
   `move_remove(tor)` goes before it.
@@ -53,8 +53,8 @@ same two commits cherry-picked onto 4.1.4 without conflicts) meant:
 - 4.1.3 still has the write cache that `main` removed; it is flushed on the session
   thread by the existing `close_torrent_files()` before the move is queued.
 
-The client still identifies as stock 4.1.4 everywhere: peer-id `-TR4140-`, user agent
-`Transmission/4.1.4`, and `--version` prints `transmission-daemon 4.1.4 (a6d907d9ea)`.
+The client still identifies as stock 4.1.5 everywhere: peer-id `-TR4150-`, user agent
+`Transmission/4.1.5`, and `--version` prints `transmission-daemon 4.1.5 (004527f8d1)`.
 Private trackers see nothing new.
 
 ## Moving a torrent that is still downloading
@@ -93,7 +93,8 @@ old directory. The cost is re-downloading what was in flight (about 12 MB at 4 M
 Tests on 4.1.4 with the fix: the full ctest suite passes (635 run, 0 failed; 22 of
 them skip for missing locales or IPv6), including the 25 move and incomplete-dir tests,
 which also pass repeated 15 times. Two of those are new for the downloading case, and
-one of them fails if `close_torrent_files()` stops flushing the cache.
+one of them fails if `close_torrent_files()` stops flushing the cache. On 4.1.5: 673 run,
+0 failed (28 self-skip for missing locales or IPv6), the 25 move tests included.
 
 ## Status while moving
 
@@ -115,7 +116,7 @@ existing linuxserver container: same s6 setup, PUID/PGID, volumes and config.
 ```sh
 cd asyncmove
 ./prepare-source.sh                 # exports this branch + submodules to transmission-src.tar
-docker build -t local/transmission-asyncmove:4.1.4-5 .
+docker build -t local/transmission-asyncmove:4.1.5-1 .
 ```
 
 The pinned base is arm64 (`linux/arm64`); for amd64, set `--build-arg BASE=` to the
@@ -127,10 +128,11 @@ the new tag and recreate the container.
 When upstream tags a new release, a new `async-move-<version>` branch is cut from the
 tag, the backport is cherry-picked onto it, and the image is rebuilt on that release's
 linuxserver image. If #8875 (or an equivalent) is merged into a release, the fork is
-retired in favour of stock. The full diff against stock: `git diff 4.1.4 async-move-4.1.4`.
+retired in favour of stock. The full diff against stock: `git diff 4.1.5 async-move-4.1.5`.
 
 | branch | upstream tag | linuxserver base (arm64 digest) | image tag | status |
 |--------|--------------|---------------------------------|-----------|--------|
+| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls374, `sha256:906d88f5be23…` | `local/transmission-asyncmove:4.1.5-1` | built and tested 2026-12-13 (unit tests, live rclone-mount move, status while moving); not yet deployed |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-5` | current: reports status Download, not Seed, while a completion move is copying (2026-11-22) |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-4` | previous: same daemon as 4.1.4-2, rebuilt 2026-11-22 on linuxserver's refreshed base (OS packages); kept for rollback |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls369, `sha256:3510e0a7b8da…` | `local/transmission-asyncmove:4.1.4-3` | previous: rebuilt 2026-11-15; kept for rollback |

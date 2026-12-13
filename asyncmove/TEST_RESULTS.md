@@ -1,3 +1,64 @@
+# Async-move transmission image 4.1.5-1: port to upstream 4.1.5 (2026-12-13)
+
+## The port
+
+Branch `async-move-4.1.5` off tag 4.1.5 (`004527f8d1`). The 15 commits of `4.1.4..async-move-4.1.4` (the two #8875 backport commits, `b45a79d82`, `dbdfb8dfb`, `754e71a0e` and the `asyncmove/` image, test and README commits) cherry-picked in order with no conflicts. Upstream's 4.1.5 changes in the files we touch were read for interactions:
+
+- `peer-msgs.cc`: partial blocks are now kept in a bounded list, piece data past the end of the torrent is rejected, `HAVE` is ignored before metainfo. Our drop-while-Moving check in `client_got_block()` runs after all of these, so it still sees every block before `Cache::write_block()`.
+- `webseed.cc`: only the requested bytes of a response are used. Our check in `use_fetched_blocks()` and `max_available_reqs()` is unchanged.
+- `cache.cc` (#9315): trims skip a removed or errored torrent's blocks. Our pre-move flush calls `Cache::flush_torrent()` directly, not the trim, so it is unaffected.
+- `torrent.cc`: the new `tr_torrentStatAsync()` reads `tr_torrent::stats()`, so it also reports status 4 while a move copies.
+
+New commit `cfdb5c2e8`: `BASE` pinned to lscr.io/linuxserver/transmission:4.1.5-r0-ls374, and `GIT_COMMIT` set to the 4.1.5 tag. Alpine's APKBUILD for 4.1.5-r0 has the same makedepends and flags as 4.1.4.
+
+`code_style.sh --check` (the repo's pre-commit hook) flags 6 lines in `move.cc`, `torrent.cc` and `move-test.cc`. They come from the cherry-picked backport, and `async-move-4.1.4` has the same findings. They were left as they are, so `move.cc` stays byte-identical to the PR.
+
+## Unit tests (host build, gcc 13, RelWithDebInfo, fresh build dir)
+
+- `libtransmission-test --gtest_filter='*Move*:*IncompleteDir*'`: 25 tests from 4 suites, 25 passed.
+- Full `ctest`: 673 run, 0 failed (684 listed, 11 disabled upstream; 28 self-skip for missing locales or global IPv6).
+
+## Image
+
+- Tags: `local/transmission-asyncmove:4.1.5-1` and `:4.1.5-1-cfdb5c2e8`, image ID `sha256:4e5e1f69a663`, built with `scripts/dbuild.sh` (build.slice).
+- Base: 4.1.5-r0-ls374, linux/arm64 manifest `sha256:906d88f5be2332c924c3caf0e67e182d626d61127d5f692625fddec68171123a` of index `sha256:5965c4fa29bdc5f2da0be179e12724c80c4afce1a839fcec265d534bd414c180`.
+- `--version` prints `transmission-daemon 4.1.5 (004527f8d1)`; `version.h` has peer-id prefix `-TR4150-` and user agent `4.1.5`, the same as stock.
+
+## Live test: completed-torrent move on the rclone mount
+
+Same method and container settings as the 4.1.4-2 run below (`asyncmove_test.py`, container `transmission-asyncmove-test`, RPC on `127.0.0.1:19091`, local incomplete dir, `complete/_asyncmove-test` on the `bigbox-media` mount), with a fresh 3 GiB `/dev/urandom` file and a tracker-less torrent of 768 pieces of 4 MiB.
+
+| | patched 4.1.5-1 | patched 4.1.4-2 (2026-11-01) |
+|---|---|---|
+| copy duration | 35.5 s (90.8 MB/s) | 119.2 s (27.0 MB/s) |
+| `torrent-set-location` returned after | 0.002 s | 0.003 s |
+| baseline RPC median | 1.7 ms | 1.8 ms |
+| failed polls during the move | **0 / 35** | **0 / 119** |
+| median / max latency during the move | 1.8 ms / 7.0 ms | 1.7 ms / 5.3 ms |
+| longest stretch with no RPC answer | 1.0 s (the poll interval) | 1.0 s |
+| post-move verify | 100%, haveValid 3,221,225,472, no error, 12 s | 100%, 26 s |
+
+The copy ran about three times faster than in November; the mount's write path (the rclone VFS cache) is the bottleneck, and the daemon's copy code is unchanged. rclone uploaded the file at 03:45:30 ET ("Copied (new)", "upload succeeded try #1").
+
+**Shutdown.** The first `docker stop -t 60`, sent while rclone was still uploading the moved file, ended in SIGKILL (exit 137) with nothing logged after the verify, as in the 4.1.4 runs. Restarted after the upload finished and stopped again, it shut down in 3 s with exit 0 and "shutting down" logged. The live service's `stop_grace_period: 30m` covers it.
+
+Results: `results/run-patched-4.1.5-1.{json,log}`, `results/daemon-patched-4.1.5-1.log`.
+
+## Live test: status while a completion move copies
+
+`status_move_run.sh new-4.1.5-1 local/transmission-asyncmove:4.1.5-1`, the same setup as the 4.1.4-5 run below (tracker, seeder and leecher, 1 GiB file, leecher's incomplete dir on local disk and `complete/_pluribus-movetest` on the mount).
+
+- 17 samples at 100% with the destination file incomplete; RPC status 4 in all of them, 6 in none.
+- First status 6 at 42.56 s, the same sample in which the destination reached 1,073,741,824 bytes.
+
+Results: `results/status-move-new-4.1.5-1.json`.
+
+## Cleanup
+
+Throwaway containers, the `pmtest` network, `/mnt/block/asyncmove-test-415`, `/mnt/block/pluribus-movetest`, `complete/_asyncmove-test` and `complete/_pluribus-movetest` on the mount, and the host build directory were removed. The live `transmission` container was not touched.
+
+---
+
 # Async-move transmission image 4.1.4-5: status while a completion move copies (2026-11-22)
 
 ## The change
