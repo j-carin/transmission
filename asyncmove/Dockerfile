@@ -1,16 +1,16 @@
-# Patched transmission-daemon (async move backport, branch async-move-4.1.4)
+# Patched transmission-daemon (async move backport, branch async-move-4.1.5)
 # dropped into the exact linuxserver image the live container runs.
 #
 # Build context: this directory, after ./prepare-source.sh has written
 # transmission-src.tar (HEAD of the branch plus every submodule, recursively).
 #
 #   ./prepare-source.sh
-#   docker build -t local/transmission-asyncmove:4.1.4 .
+#   docker build -t local/transmission-asyncmove:4.1.5-1 .
 
-# lscr.io/linuxserver/transmission:4.1.4-r0-ls370, built 2026-11-17, Alpine edge:
-# the linux/arm64 manifest of index sha256:5baf08cd73a566699f35baad3c4a84ba7d7057220566c5fb29969bf2292dc2ff
-# (amd64 manifest: sha256:34f582d754b2f22254ec08c9c56b94f06e2eb66b86cbfea81fda01112fcd4b31).
-ARG BASE=lscr.io/linuxserver/transmission@sha256:e0eb9f3a56e5e5fa8204e3012e8f1b65d69a852139e8e6f6df3c76b09ea3603d
+# lscr.io/linuxserver/transmission:4.1.5-r0-ls374, built 2026-12-13, Alpine edge:
+# the linux/arm64 manifest of index sha256:5965c4fa29bdc5f2da0be179e12724c80c4afce1a839fcec265d534bd414c180
+# (amd64 manifest: sha256:b840053215b1ddd8a5e9e3f8b75e68538b02a26504eac348ae6171c4b8759fda).
+ARG BASE=lscr.io/linuxserver/transmission@sha256:906d88f5be2332c924c3caf0e67e182d626d61127d5f692625fddec68171123a
 
 # ---------------------------------------------------------------------------
 # builder: the same image, so musl, libstdc++, curl, libevent, libdeflate,
@@ -18,7 +18,7 @@ ARG BASE=lscr.io/linuxserver/transmission@sha256:e0eb9f3a56e5e5fa8204e3012e8f1b6
 # ---------------------------------------------------------------------------
 FROM ${BASE} AS builder
 
-# makedepends from aports community/transmission APKBUILD (pkgver 4.1.4-r0),
+# makedepends from aports community/transmission APKBUILD (pkgver 4.1.5-r0),
 # minus the GTK/Qt toolkits, plus build-base (abuild always installs it; clang
 # needs gcc's libgcc_s.so link) and abuild for its default CFLAGS/LDFLAGS.
 RUN apk add --no-cache \
@@ -29,12 +29,12 @@ COPY transmission-src.tar /tmp/
 RUN mkdir /src && tar -xf /tmp/transmission-src.tar -C /src && rm /tmp/transmission-src.tar
 WORKDIR /src
 
-# 4.1.4's CMakeLists.txt takes the revision from $GIT_COMMIT only when
+# 4.1.5's CMakeLists.txt takes the revision from $GIT_COMMIT only when
 # $JENKINS_URL is also set (there is no .git in this tree, so otherwise it
 # would fall back to "0"). It keeps the first 10 characters, which for the
-# 4.1.4 tag is a6d907d9ea: the same "(a6d907d9ea)" stock prints.
+# 4.1.5 tag is 004527f8d1: the same "(004527f8d1)" stock prints.
 ENV JENKINS_URL=local \
-    GIT_COMMIT=a6d907d9ea2313143af714d7830feb6c1b60b84c \
+    GIT_COMMIT=004527f8d1e96dd853a041fa56a88f699201ed79 \
     CMAKE_POLICY_VERSION_MINIMUM=3.5
 
 # Flags as in the APKBUILD's build(): abuild's default CFLAGS/CXXFLAGS/LDFLAGS
@@ -81,5 +81,5 @@ FROM ${BASE}
 ARG BASE
 COPY --from=builder --chown=root:root \
      /src/build/daemon/transmission-daemon /usr/bin/transmission-daemon
-LABEL org.jcarin.asyncmove.source="transmission branch async-move-4.1.4" \
+LABEL org.jcarin.asyncmove.source="transmission branch async-move-4.1.5" \
       org.jcarin.asyncmove.base="${BASE}"
