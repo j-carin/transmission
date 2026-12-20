@@ -1,0 +1,798 @@
+{
+ "summary": {
+  "label": "new-4.1.5-2",
+  "samples": 87,
+  "done_but_dest_incomplete": 15,
+  "status_while_dest_incomplete": [
+   4
+  ],
+  "seeding_while_dest_incomplete": 0,
+  "first_status6_t": 41.13,
+  "dest_full_t": 41.13
+ },
+ "samples": [
+  {
+   "t": 0.0,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 0.5,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 1.01,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 1.51,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 2.01,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 2.51,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 3.02,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 3.52,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 4.02,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 4.52,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 5.02,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 5.53,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 6.03,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 6.53,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 7.03,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 7.54,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 8.04,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 8.54,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 9.04,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 9.55,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 10.05,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073741824,
+   "percentDone": 0.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 10.55,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1073217536,
+   "percentDone": 0.00048828125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 11.05,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1070596096,
+   "percentDone": 0.0029296875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 11.56,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1070596096,
+   "percentDone": 0.0029296875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 12.06,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1054867456,
+   "percentDone": 0.017578125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 12.57,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1036451840,
+   "percentDone": 0.03472900390625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 13.07,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 1017544704,
+   "percentDone": 0.052337646484375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 13.58,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 996294656,
+   "percentDone": 0.0721282958984375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 14.08,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 976027648,
+   "percentDone": 0.09100341796875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 14.61,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 933527552,
+   "percentDone": 0.130584716796875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 15.12,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 933527552,
+   "percentDone": 0.130584716796875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 15.63,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 896057344,
+   "percentDone": 0.1654815673828125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 16.13,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 884703232,
+   "percentDone": 0.176055908203125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 16.63,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 842006528,
+   "percentDone": 0.2158203125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 17.15,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 840646656,
+   "percentDone": 0.2170867919921875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 17.66,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 808124416,
+   "percentDone": 0.24737548828125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 18.17,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 795246592,
+   "percentDone": 0.259368896484375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 18.67,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 754745344,
+   "percentDone": 0.297088623046875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 19.18,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 754745344,
+   "percentDone": 0.297088623046875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 19.76,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 718569472,
+   "percentDone": 0.330780029296875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 20.28,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 701825024,
+   "percentDone": 0.34637451171875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 20.78,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 665124864,
+   "percentDone": 0.38055419921875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 21.3,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 654966784,
+   "percentDone": 0.3900146484375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 21.8,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 616431616,
+   "percentDone": 0.4259033203125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 22.31,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 598392832,
+   "percentDone": 0.4427032470703125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 22.81,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 560119808,
+   "percentDone": 0.4783477783203125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 23.33,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 544456704,
+   "percentDone": 0.4929351806640625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 23.83,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 508805120,
+   "percentDone": 0.5261383056640625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 24.34,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 494010368,
+   "percentDone": 0.5399169921875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 24.84,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 459145216,
+   "percentDone": 0.5723876953125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 25.53,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 426377216,
+   "percentDone": 0.6029052734375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 26.03,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 406306816,
+   "percentDone": 0.6215972900390625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 26.53,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 373538816,
+   "percentDone": 0.6521148681640625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 27.04,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 348520448,
+   "percentDone": 0.6754150390625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 27.54,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 315752448,
+   "percentDone": 0.7059326171875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 28.04,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 292110336,
+   "percentDone": 0.7279510498046875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 28.55,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 259342336,
+   "percentDone": 0.7584686279296875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 29.05,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 232947712,
+   "percentDone": 0.783050537109375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 29.55,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 200179712,
+   "percentDone": 0.813568115234375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 30.05,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 175226880,
+   "percentDone": 0.8368072509765625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 30.56,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 147013632,
+   "percentDone": 0.8630828857421875,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 31.06,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 121307136,
+   "percentDone": 0.88702392578125,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 31.56,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 88539136,
+   "percentDone": 0.91754150390625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 32.07,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 61358080,
+   "percentDone": 0.9428558349609375,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 32.58,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 24215552,
+   "percentDone": 0.977447509765625,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 33.09,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 34.1,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": null
+  },
+  {
+   "t": 34.6,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 96468992
+  },
+  {
+   "t": 35.1,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 191889408
+  },
+  {
+   "t": 35.6,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 291241984
+  },
+  {
+   "t": 36.11,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 390594560
+  },
+  {
+   "t": 36.61,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 501612544
+  },
+  {
+   "t": 37.11,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 609878016
+  },
+  {
+   "t": 37.61,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 688128000
+  },
+  {
+   "t": 38.12,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 700448768
+  },
+  {
+   "t": 38.62,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 710934528
+  },
+  {
+   "t": 39.12,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 763625472
+  },
+  {
+   "t": 39.62,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 870318080
+  },
+  {
+   "t": 40.13,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 975568896
+  },
+  {
+   "t": 40.63,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 4,
+   "dest_size": 1067450368
+  },
+  {
+   "t": 41.13,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 6,
+   "dest_size": 1073741824
+  },
+  {
+   "t": 41.64,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 6,
+   "dest_size": 1073741824
+  },
+  {
+   "t": 42.14,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 6,
+   "dest_size": 1073741824
+  },
+  {
+   "t": 42.64,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 6,
+   "dest_size": 1073741824
+  },
+  {
+   "t": 43.14,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 6,
+   "dest_size": 1073741824
+  },
+  {
+   "t": 43.65,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 6,
+   "dest_size": 1073741824
+  },
+  {
+   "t": 44.15,
+   "downloadDir": "/downloads/complete",
+   "isFinished": false,
+   "leftUntilDone": 0,
+   "percentDone": 1.0,
+   "status": 6,
+   "dest_size": 1073741824
+  }
+ ]
+}

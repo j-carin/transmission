@@ -1,0 +1,660 @@
+{
+ "summary": {
+  "label": "patched-4.1.5-2",
+  "total_bytes": 3221225472,
+  "set_location_rpc_latency_s": 0.003,
+  "set_location_ok": true,
+  "copy_duration_s": 32.5,
+  "first_dst_bytes_after_s": 1.4,
+  "throughput_MBps": 99.3,
+  "baseline_polls": 11,
+  "baseline_median_ms": 1.7,
+  "polls_during_move": 32,
+  "ok_polls_during_move": 32,
+  "failed_polls_during_move": 0,
+  "median_latency_ms_ok": 1.6,
+  "max_latency_ms_ok": 5.4,
+  "max_latency_s_any": 0.01,
+  "longest_no_answer_gap_s": 1.0,
+  "failure_kinds": [],
+  "post_verify": {
+   "duration_s": 9.0,
+   "percentDone": 1.0,
+   "haveValid": 3221225472,
+   "downloadDir": "/downloads/complete",
+   "error": 0,
+   "errorString": ""
+  }
+ },
+ "polls": [
+  {
+   "sent": 1797756787.2654514,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756787.2665093,
+   "latency": 0.0010578632354736328,
+   "sent_rel": -10.001
+  },
+  {
+   "sent": 1797756788.265557,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756788.2671306,
+   "latency": 0.0015735626220703125,
+   "sent_rel": -9.001
+  },
+  {
+   "sent": 1797756789.2655714,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756789.26788,
+   "latency": 0.0023086071014404297,
+   "sent_rel": -8.001
+  },
+  {
+   "sent": 1797756790.2655365,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756790.266975,
+   "latency": 0.0014383792877197266,
+   "sent_rel": -7.001
+  },
+  {
+   "sent": 1797756791.2658212,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756791.2680583,
+   "latency": 0.002237081527709961,
+   "sent_rel": -6.0
+  },
+  {
+   "sent": 1797756792.2655737,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756792.267404,
+   "latency": 0.0018303394317626953,
+   "sent_rel": -5.001
+  },
+  {
+   "sent": 1797756793.2656126,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756793.2671812,
+   "latency": 0.0015685558319091797,
+   "sent_rel": -4.001
+  },
+  {
+   "sent": 1797756794.265649,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756794.2673712,
+   "latency": 0.001722097396850586,
+   "sent_rel": -3.001
+  },
+  {
+   "sent": 1797756795.2655725,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756795.267224,
+   "latency": 0.0016515254974365234,
+   "sent_rel": -2.001
+  },
+  {
+   "sent": 1797756796.2655427,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756796.267346,
+   "latency": 0.0018031597137451172,
+   "sent_rel": -1.001
+  },
+  {
+   "sent": 1797756797.2656696,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 6,
+   "done": 1797756797.2694213,
+   "latency": 0.0037517547607421875,
+   "sent_rel": -0.001
+  },
+  {
+   "sent": 1797756798.2656446,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756798.2669168,
+   "latency": 0.0012722015380859375,
+   "sent_rel": 0.999
+  },
+  {
+   "sent": 1797756799.2657692,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756799.2675815,
+   "latency": 0.0018122196197509766,
+   "sent_rel": 1.999
+  },
+  {
+   "sent": 1797756800.265599,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756800.2669094,
+   "latency": 0.0013103485107421875,
+   "sent_rel": 2.999
+  },
+  {
+   "sent": 1797756801.265826,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756801.2673917,
+   "latency": 0.001565694808959961,
+   "sent_rel": 4.0
+  },
+  {
+   "sent": 1797756802.26577,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756802.268329,
+   "latency": 0.0025589466094970703,
+   "sent_rel": 4.999
+  },
+  {
+   "sent": 1797756803.2657707,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756803.267451,
+   "latency": 0.0016803741455078125,
+   "sent_rel": 5.999
+  },
+  {
+   "sent": 1797756804.2657654,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756804.2674649,
+   "latency": 0.0016994476318359375,
+   "sent_rel": 6.999
+  },
+  {
+   "sent": 1797756805.2657206,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756805.2707055,
+   "latency": 0.004984855651855469,
+   "sent_rel": 7.999
+  },
+  {
+   "sent": 1797756806.2655725,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756806.2671952,
+   "latency": 0.0016226768493652344,
+   "sent_rel": 8.999
+  },
+  {
+   "sent": 1797756807.2656043,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756807.2710361,
+   "latency": 0.0054318904876708984,
+   "sent_rel": 9.999
+  },
+  {
+   "sent": 1797756808.2655683,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756808.267018,
+   "latency": 0.0014498233795166016,
+   "sent_rel": 10.999
+  },
+  {
+   "sent": 1797756809.2669723,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756809.2684119,
+   "latency": 0.0014395713806152344,
+   "sent_rel": 12.001
+  },
+  {
+   "sent": 1797756810.2655663,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756810.2671385,
+   "latency": 0.0015721321105957031,
+   "sent_rel": 12.999
+  },
+  {
+   "sent": 1797756811.2655504,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756811.2678645,
+   "latency": 0.0023140907287597656,
+   "sent_rel": 13.999
+  },
+  {
+   "sent": 1797756812.265677,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756812.2671924,
+   "latency": 0.0015153884887695312,
+   "sent_rel": 14.999
+  },
+  {
+   "sent": 1797756813.2655659,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756813.2669156,
+   "latency": 0.0013496875762939453,
+   "sent_rel": 15.999
+  },
+  {
+   "sent": 1797756814.2655709,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756814.2669659,
+   "latency": 0.0013949871063232422,
+   "sent_rel": 16.999
+  },
+  {
+   "sent": 1797756815.265664,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756815.2669768,
+   "latency": 0.0013127326965332031,
+   "sent_rel": 17.999
+  },
+  {
+   "sent": 1797756816.2656126,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756816.2668772,
+   "latency": 0.0012645721435546875,
+   "sent_rel": 18.999
+  },
+  {
+   "sent": 1797756817.2656677,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756817.268201,
+   "latency": 0.002533435821533203,
+   "sent_rel": 19.999
+  },
+  {
+   "sent": 1797756818.2655742,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756818.2671573,
+   "latency": 0.001583099365234375,
+   "sent_rel": 20.999
+  },
+  {
+   "sent": 1797756819.265593,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756819.2674627,
+   "latency": 0.0018696784973144531,
+   "sent_rel": 21.999
+  },
+  {
+   "sent": 1797756820.265602,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756820.267374,
+   "latency": 0.0017719268798828125,
+   "sent_rel": 22.999
+  },
+  {
+   "sent": 1797756821.2657156,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756821.2670078,
+   "latency": 0.0012922286987304688,
+   "sent_rel": 23.999
+  },
+  {
+   "sent": 1797756822.2658527,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756822.267881,
+   "latency": 0.002028226852416992,
+   "sent_rel": 25.0
+  },
+  {
+   "sent": 1797756823.2655876,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756823.2674384,
+   "latency": 0.0018508434295654297,
+   "sent_rel": 25.999
+  },
+  {
+   "sent": 1797756824.265583,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756824.2672386,
+   "latency": 0.00165557861328125,
+   "sent_rel": 26.999
+  },
+  {
+   "sent": 1797756825.2655518,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756825.2672303,
+   "latency": 0.001678466796875,
+   "sent_rel": 27.999
+  },
+  {
+   "sent": 1797756826.2658114,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756826.2674303,
+   "latency": 0.0016188621520996094,
+   "sent_rel": 29.0
+  },
+  {
+   "sent": 1797756827.265661,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756827.2679808,
+   "latency": 0.002319812774658203,
+   "sent_rel": 29.999
+  },
+  {
+   "sent": 1797756828.2656627,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756828.2671144,
+   "latency": 0.001451730728149414,
+   "sent_rel": 30.999
+  },
+  {
+   "sent": 1797756829.265551,
+   "ok": true,
+   "dir": "/downloads/incomplete",
+   "status": 4,
+   "done": 1797756829.2672875,
+   "latency": 0.0017364025115966797,
+   "sent_rel": 31.999
+  },
+  {
+   "sent": 1797756830.2655518,
+   "ok": true,
+   "dir": "/downloads/complete",
+   "status": 6,
+   "done": 1797756830.267036,
+   "latency": 0.0014841556549072266,
+   "sent_rel": 32.999
+  },
+  {
+   "sent": 1797756831.2663507,
+   "ok": true,
+   "dir": "/downloads/complete",
+   "status": 6,
+   "done": 1797756831.2682393,
+   "latency": 0.0018885135650634766,
+   "sent_rel": 34.0
+  },
+  {
+   "sent": 1797756832.2656004,
+   "ok": true,
+   "dir": "/downloads/complete",
+   "status": 6,
+   "done": 1797756832.26734,
+   "latency": 0.001739501953125,
+   "sent_rel": 34.999
+  },
+  {
+   "sent": 1797756833.26556,
+   "ok": true,
+   "dir": "/downloads/complete",
+   "status": 6,
+   "done": 1797756833.2671862,
+   "latency": 0.0016262531280517578,
+   "sent_rel": 35.999
+  },
+  {
+   "sent": 1797756834.2656,
+   "ok": true,
+   "dir": "/downloads/complete",
+   "status": 6,
+   "done": 1797756834.2669435,
+   "latency": 0.0013434886932373047,
+   "sent_rel": 36.999
+  }
+ ],
+ "fs": [
+  {
+   "t": 0.4261491298675537,
+   "src": 3221225472,
+   "dst": null
+  },
+  {
+   "t": 1.4273035526275635,
+   "src": 3221225472,
+   "dst": 342097920
+  },
+  {
+   "t": 2.4278628826141357,
+   "src": 3221225472,
+   "dst": 524288000
+  },
+  {
+   "t": 3.4281885623931885,
+   "src": 3221225472,
+   "dst": 637534208
+  },
+  {
+   "t": 4.428677082061768,
+   "src": 3221225472,
+   "dst": 738197504
+  },
+  {
+   "t": 5.429153919219971,
+   "src": 3221225472,
+   "dst": 849739776
+  },
+  {
+   "t": 6.429718017578125,
+   "src": 3221225472,
+   "dst": 956301312
+  },
+  {
+   "t": 7.429972887039185,
+   "src": 3221225472,
+   "dst": 1061158912
+  },
+  {
+   "t": 8.430488109588623,
+   "src": 3221225472,
+   "dst": 1170210816
+  },
+  {
+   "t": 9.430944681167603,
+   "src": 3221225472,
+   "dst": 1275068416
+  },
+  {
+   "t": 10.4319326877594,
+   "src": 3221225472,
+   "dst": 1382154240
+  },
+  {
+   "t": 11.4323570728302,
+   "src": 3221225472,
+   "dst": 1484783616
+  },
+  {
+   "t": 12.43299126625061,
+   "src": 3221225472,
+   "dst": 1585446912
+  },
+  {
+   "t": 13.433357000350952,
+   "src": 3221225472,
+   "dst": 1665138688
+  },
+  {
+   "t": 14.433760166168213,
+   "src": 3221225472,
+   "dst": 1728053248
+  },
+  {
+   "t": 15.434027671813965,
+   "src": 3221225472,
+   "dst": 1769996288
+  },
+  {
+   "t": 16.434738636016846,
+   "src": 3221225472,
+   "dst": 1790967808
+  },
+  {
+   "t": 17.435126543045044,
+   "src": 3221225472,
+   "dst": 1837105152
+  },
+  {
+   "t": 18.43595027923584,
+   "src": 3221225472,
+   "dst": 1870659584
+  },
+  {
+   "t": 19.438388347625732,
+   "src": 3221225472,
+   "dst": 1884160000
+  },
+  {
+   "t": 20.438929319381714,
+   "src": 3221225472,
+   "dst": 1958739968
+  },
+  {
+   "t": 21.440619468688965,
+   "src": 3221225472,
+   "dst": 2084569088
+  },
+  {
+   "t": 22.441373825073242,
+   "src": 3221225472,
+   "dst": 2218786816
+  },
+  {
+   "t": 23.442033767700195,
+   "src": 3221225472,
+   "dst": 2314731520
+  },
+  {
+   "t": 24.442458391189575,
+   "src": 3221225472,
+   "dst": 2377121792
+  },
+  {
+   "t": 25.443861961364746,
+   "src": 3221225472,
+   "dst": 2449473536
+  },
+  {
+   "t": 26.445005655288696,
+   "src": 3221225472,
+   "dst": 2561933312
+  },
+  {
+   "t": 27.4452965259552,
+   "src": 3221225472,
+   "dst": 2596274176
+  },
+  {
+   "t": 28.447537422180176,
+   "src": 3221225472,
+   "dst": 2717908992
+  },
+  {
+   "t": 29.4487247467041,
+   "src": 3221225472,
+   "dst": 2834956288
+  },
+  {
+   "t": 30.44924783706665,
+   "src": 3221225472,
+   "dst": 2967470080
+  },
+  {
+   "t": 31.451319217681885,
+   "src": 3221225472,
+   "dst": 3087007744
+  },
+  {
+   "t": 32.451993465423584,
+   "src": null,
+   "dst": 3221225472
+  },
+  {
+   "t": 33.45224857330322,
+   "src": null,
+   "dst": 3221225472
+  },
+  {
+   "t": 34.453397035598755,
+   "src": null,
+   "dst": 3221225472
+  },
+  {
+   "t": 35.453953981399536,
+   "src": null,
+   "dst": 3221225472
+  },
+  {
+   "t": 36.45414090156555,
+   "src": null,
+   "dst": 3221225472
+  },
+  {
+   "t": 37.454657793045044,
+   "src": null,
+   "dst": 3221225472
+  }
+ ],
+ "move": {
+  "sent": 1797756797.2662723,
+  "ok": true,
+  "done": 1797756797.2693336
+ }
+}

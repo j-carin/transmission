@@ -1,3 +1,24 @@
+# Async-move transmission image 4.1.5-2: refreshed linuxserver base (2026-12-20)
+
+Same daemon source as 4.1.5-1 (branch `async-move-4.1.5`); only `BASE` changed, to lscr.io/linuxserver/transmission:4.1.5-r0-ls376. `--version` prints `transmission-daemon 4.1.5 (004527f8d1)`. Unit tests were not rerun, because the source is unchanged.
+
+A first build of this tag reported 4.1.4: `transmission-src.tar` was still the November export. Run `prepare-source.sh` before every build and check `--version` before testing.
+
+| | 4.1.5-2 | 4.1.5-1 (2026-12-13) |
+|---|---|---|
+| copy duration (3 GiB onto the rclone mount) | 32.5 s (99.3 MB/s) | 35.5 s (90.8 MB/s) |
+| failed polls during the move | **0 / 32** | **0 / 35** |
+| median / max latency during the move | 1.6 ms / 5.4 ms | 1.8 ms / 7.0 ms |
+| post-move verify | 100%, haveValid 3,221,225,472, no error, 9 s | 100%, 12 s |
+
+The SHA-256 of the moved file, read back through the mount, matches the local original.
+
+**Status while a completion move copies** (`status_move_run.sh`, 1 GiB): 15 samples at 100% with the destination incomplete, RPC status 4 in all of them; first status 6 at 41.13 s, with the destination at full size. The test folders must be readable by uid 1010 (group `media`); a first run with `ubuntu`-only folders never started downloading.
+
+Results: `results/run-patched-4.1.5-2.{json,log}`, `results/daemon-patched-4.1.5-2.log`, `results/status-move-new-4.1.5-2.json`.
+
+---
+
 # Async-move transmission image 4.1.5-1: port to upstream 4.1.5 (2026-12-13)
 
 ## The port
