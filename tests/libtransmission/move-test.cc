@@ -776,7 +776,8 @@ namespace
 
 [[nodiscard]] bool all_bytes_are(std::vector<char> const& contents, size_t const n, char const ch)
 {
-    return std::size(contents) >= n && std::all_of(std::begin(contents), std::begin(contents) + n, [ch](char c) { return c == ch; });
+    return std::size(contents) >= n &&
+        std::all_of(std::begin(contents), std::begin(contents) + n, [ch](char c) { return c == ch; });
 }
 
 } // namespace

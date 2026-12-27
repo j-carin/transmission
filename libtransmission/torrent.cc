@@ -1848,7 +1848,10 @@ void tr_torrent::MoveMediator::on_move_done(bool const ok, tr_error const* const
                 // files themselves were already relocated (or not) by the move;
                 // there's just no torrent left to update.
                 tr_logAddInfo(
-                    fmt::format("Move of '{:s}' -> '{:s}' finished, but the torrent is gone; skipping bookkeeping", source, dest));
+                    fmt::format(
+                        "Move of '{:s}' -> '{:s}' finished, but the torrent is gone; skipping bookkeeping",
+                        source,
+                        dest));
                 return;
             }
 

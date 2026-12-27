@@ -122,7 +122,9 @@ void tr_move_worker::move_thread_func()
     if (!std::empty(todo_))
     {
         tr_logAddWarn(
-            fmt::format("Move worker exited abnormally with {:d} job(s) still queued; they will run after the next move is added", std::size(todo_)),
+            fmt::format(
+                "Move worker exited abnormally with {:d} job(s) still queued; they will run after the next move is added",
+                std::size(todo_)),
             LogName);
     }
 }
