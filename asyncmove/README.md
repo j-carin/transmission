@@ -116,7 +116,7 @@ existing linuxserver container: same s6 setup, PUID/PGID, volumes and config.
 ```sh
 cd asyncmove
 ./prepare-source.sh                 # exports this branch + submodules to transmission-src.tar
-docker build -t local/transmission-asyncmove:4.1.5-2 .
+docker build -t local/transmission-asyncmove:4.1.5-3 .
 ```
 
 The pinned base is arm64 (`linux/arm64`); for amd64, set `--build-arg BASE=` to the
@@ -132,7 +132,8 @@ retired in favour of stock. The full diff against stock: `git diff 4.1.5 async-m
 
 | branch | upstream tag | linuxserver base (arm64 digest) | image tag | status |
 |--------|--------------|---------------------------------|-----------|--------|
-| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls376, `sha256:63cb095d7eba…` | `local/transmission-asyncmove:4.1.5-2` | current: deployed 2026-12-20, same daemon on a refreshed base (live rclone-mount move, status while moving) |
+| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls377, `sha256:614730b08c3f…` | `local/transmission-asyncmove:4.1.5-3` | current: deployed 2026-12-27, same daemon on a refreshed base (live rclone-mount move, status while moving) |
+| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls376, `sha256:63cb095d7eba…` | `local/transmission-asyncmove:4.1.5-2` | kept for rollback: deployed 2026-12-20, same daemon on a refreshed base (live rclone-mount move, status while moving) |
 | `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls374, `sha256:906d88f5be23…` | `local/transmission-asyncmove:4.1.5-1` | built and tested 2026-12-13 (unit tests, live rclone-mount move, status while moving); kept for rollback |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-5` | previous: reports status Download, not Seed, while a completion move is copying (2026-11-22); second rollback |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-4` | previous: same daemon as 4.1.4-2, rebuilt 2026-11-22 on linuxserver's refreshed base (OS packages); kept for rollback |

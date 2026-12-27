@@ -1,3 +1,22 @@
+# Async-move transmission image 4.1.5-3: refreshed linuxserver base (2026-12-27)
+
+Same daemon source as 4.1.5-2 apart from line breaks (`code_style.sh` failed on our own patch); `BASE` is now lscr.io/linuxserver/transmission:4.1.5-r0-ls377. `--version` prints `transmission-daemon 4.1.5 (004527f8d1)`. Unit tests were not rerun, because the behavior is unchanged.
+
+| | 4.1.5-3 | 4.1.5-2 (2026-12-20) |
+|---|---|---|
+| copy duration (3 GiB onto the rclone mount) | 36.1 s | 32.5 s |
+| failed polls during the move | **0 / 37** | **0 / 32** |
+| median / max latency during the move | 3.3 ms / 13.9 ms | 1.6 ms / 5.4 ms |
+| post-move verify | 100%, haveValid 3,221,225,472, no error, 174 s | 100%, 9 s |
+
+The machine was busy during this run (load about 9: image builds and two nightly workers), and the verify read the file back while it was still uploading. The moved file's SHA-256 was not compared separately this time; the verify checks every piece's hash.
+
+**Status while a completion move copies** (`status_move_run.sh`, 1 GiB): 18 samples at 100% with the destination incomplete, RPC status 4 in all of them; first status 6 at 50.42 s, with the destination at full size. The script now gives its folders to uid 1010 itself; the first run had stalled on `ubuntu`-only folders, as on 2026-12-20.
+
+Results: `results/run-patched-4.1.5-3.{json,log}`, `results/status-move-new-4.1.5-3.json`.
+
+---
+
 # Async-move transmission image 4.1.5-2: refreshed linuxserver base (2026-12-20)
 
 Same daemon source as 4.1.5-1 (branch `async-move-4.1.5`); only `BASE` changed, to lscr.io/linuxserver/transmission:4.1.5-r0-ls376. `--version` prints `transmission-daemon 4.1.5 (004527f8d1)`. Unit tests were not rerun, because the source is unchanged.

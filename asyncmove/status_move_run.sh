@@ -22,6 +22,8 @@ sudo -n rm -rf $T/seed-config $T/seed-data $T/leech-config $T/leech-inc; mkdir -
 cp -al $T/pristine/pm-data $T/seed-data/
 settings $T/seed-config/settings.json false
 settings $T/leech-config/settings.json true
+# The daemons run as 1010; pm.bin is a hard link to pristine/, so only the directories change owner.
+sudo -n chown 1010:1010 $T/seed-config $T/leech-config $T/leech-inc $T/seed-data $T/seed-data/pm-data
 sudo -n rm -rf $MNT; mkdir -p $MNT
 docker run -d --name pm-seeder --network pmtest -e PUID=1010 -e PGID=1010 -e TZ=Etc/UTC -v $T/seed-config:/config \
   -v $T/seed-data:/downloads/complete -v $T/pm.torrent:/pm.torrent:ro -p 127.0.0.1:19193:9091 "$IMAGE" >/dev/null

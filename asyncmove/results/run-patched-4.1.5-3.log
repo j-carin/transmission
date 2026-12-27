@@ -1,0 +1,37 @@
+[patched-4.1.5-3 03:32:49] rpc up
+[patched-4.1.5-3 03:32:49] added
+[patched-4.1.5-3 03:32:49] pre-move verify done in 0s: 100.0% haveValid=3221225472 dir=/downloads/incomplete
+[patched-4.1.5-3 03:32:59] set-location --move sent
+[patched-4.1.5-3 03:33:01] t+    2s src=3221225472 dst=None
+[patched-4.1.5-3 03:33:16] t+   17s src=3221225472 dst=1810628608
+[patched-4.1.5-3 03:33:31] t+   32s src=3221225472 dst=2915696640
+[patched-4.1.5-3 03:33:35] data fully at destination, source gone, t+36.1s
+[patched-4.1.5-3 03:33:52] move summary: {"label": "patched-4.1.5-3", "total_bytes": 3221225472, "set_location_rpc_latency_s": 0.003, "set_location_ok": true, "copy_duration_s": 36.1, "first_dst_bytes_after_s": 3.1, "throughput_MBps": 89.1, "baseline_polls": 10, "baseline_median_ms": 2.2, "polls_during_move": 37, "ok_polls_during_move": 37, "failed_polls_during_move": 0, "median_latency_ms_ok": 3.3, "max_latency_ms_ok": 13.9, "max_latency_s_any": 0.01, "longest_no_answer_gap_s": 1.0, "failure_kinds": []}
+[patched-4.1.5-3 03:36:47] post-move verify: {"duration_s": 174.3, "percentDone": 1.0, "haveValid": 3221225472, "downloadDir": "/downloads/complete", "error": 0, "errorString": ""}
+{
+ "label": "patched-4.1.5-3",
+ "total_bytes": 3221225472,
+ "set_location_rpc_latency_s": 0.003,
+ "set_location_ok": true,
+ "copy_duration_s": 36.1,
+ "first_dst_bytes_after_s": 3.1,
+ "throughput_MBps": 89.1,
+ "baseline_polls": 10,
+ "baseline_median_ms": 2.2,
+ "polls_during_move": 37,
+ "ok_polls_during_move": 37,
+ "failed_polls_during_move": 0,
+ "median_latency_ms_ok": 3.3,
+ "max_latency_ms_ok": 13.9,
+ "max_latency_s_any": 0.01,
+ "longest_no_answer_gap_s": 1.0,
+ "failure_kinds": [],
+ "post_verify": {
+  "duration_s": 174.3,
+  "percentDone": 1.0,
+  "haveValid": 3221225472,
+  "downloadDir": "/downloads/complete",
+  "error": 0,
+  "errorString": ""
+ }
+}
