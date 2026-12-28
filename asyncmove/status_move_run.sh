@@ -10,7 +10,7 @@ D=$(cd "$(dirname "$0")" && pwd)
 settings() { cat > "$1" <<J
 { "dht-enabled": false, "pex-enabled": false, "lpd-enabled": false, "port-forwarding-enabled": false,
   "watch-dir-enabled": false, "rpc-authentication-required": false, "rpc-whitelist-enabled": false,
-  "rpc-host-whitelist-enabled": false, "message-level": 4, "peer-port": 51413, "utp-enabled": false,
+  "rpc-host-whitelist-enabled": false, "message-level": 4, "peer-port": 51413, "rpc-port": 9091, "utp-enabled": false,
   "download-dir": "/downloads/complete", "incomplete-dir": "/downloads/incomplete", "incomplete-dir-enabled": $2 }
 J
 }

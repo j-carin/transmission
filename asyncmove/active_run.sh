@@ -18,7 +18,7 @@ settings() {  # $1 = file, $2 = extra json
   "dht-enabled": false, "pex-enabled": false, "lpd-enabled": false,
   "port-forwarding-enabled": false, "watch-dir-enabled": false,
   "rpc-authentication-required": false, "rpc-whitelist-enabled": false,
-  "rpc-host-whitelist-enabled": false, "message-level": 4, "peer-port": 51413,
+  "rpc-host-whitelist-enabled": false, "message-level": 4, "peer-port": 51413, "rpc-port": 9091,
   "download-dir": "/downloads/complete", "incomplete-dir": "/downloads/incomplete",
   "incomplete-dir-enabled": false, "utp-enabled": false $2
 }

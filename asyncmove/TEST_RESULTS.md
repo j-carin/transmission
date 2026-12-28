@@ -1,3 +1,26 @@
+# Async-move transmission image 4.1.5-4: port of PR #9103 (2026-12-28)
+
+Same base as 4.1.5-3; the daemon adds commits `4246c4cc9`, `e8f0ab508` and `ea649356e` (README.md, "The last 0.1% of a download").
+
+**The last 1 MiB of a 64 MiB download** (`endgame_run.sh`): one fast seeder (4 MB/s), one or two very slow ones (4 kB/s), throwaway containers with their own tracker.
+
+| seeders | 4.1.5-3 | 4.1.5-4 |
+|---|---|---|
+| one fast, one slow | 193.0 s, 194.5 s | **0.5 s, 0.5 s** |
+| one fast, two slow | 202.0 s | **0.5 s** |
+
+Every run ended with the original's SHA-256 and no corrupt pieces. On 4.1.5-4 the leecher counted 67,108,864 bytes downloaded, the file's exact size. One file and one local network: no real swarm and no webseeds were tested.
+
+**Unit tests** (`libtransmission-test`): 616 run, 0 failed, 28 skipped themselves, 11 disabled upstream; 8 of them are new, from the PR. The tests outside that binary were not rebuilt.
+
+**Status while a completion move copies** (`status_move_run.sh`, 1 GiB onto the rclone mount): 17 samples at 100% with the destination incomplete, RPC status 4 in all of them; first status 6 at 46.84 s, with the destination at full size.
+
+**Stop:** 3.8 s and exit code 0, the same on 4.1.5-3. The test scripts now set `rpc-port`: without it the image never counts as started, and every test container took the full 60 s to stop and was then killed.
+
+Results: `results/status-move-new-4.1.5-4.json`.
+
+---
+
 # Async-move transmission image 4.1.5-3: refreshed linuxserver base (2026-12-27)
 
 Same daemon source as 4.1.5-2 apart from line breaks (`code_style.sh` failed on our own patch); `BASE` is now lscr.io/linuxserver/transmission:4.1.5-r0-ls377. `--version` prints `transmission-daemon 4.1.5 (004527f8d1)`. Unit tests were not rerun, because the behavior is unchanged.

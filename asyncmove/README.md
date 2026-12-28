@@ -1,9 +1,11 @@
-# Transmission 4.1.5 with background completion moves
+# Transmission 4.1.5 with background completion moves and an endgame that finishes
 
 This branch is stock Transmission **4.1.5** plus a backport of upstream PR
 [#8875](https://github.com/transmission/transmission/pull/8875) ("relocate completed
 torrents on a background thread", by Daniel Altamirano), plus one fix of ours that
-makes a manual move of a torrent that is still downloading safe (see below). Nothing
+makes a manual move of a torrent that is still downloading safe (see below), plus a port
+of upstream PR [#9103](https://github.com/transmission/transmission/pull/9103) ("restore
+bounded endgame requests", by sinnet3000) so downloads no longer sit at 99.9%. Nothing
 else is changed.
 
 ## The problem it fixes
@@ -106,6 +108,31 @@ and imported half-copied files (two episodes landed truncated on 2026-11-22). Si
 and Seed once it finishes. Only the reported status changes; queueing still uses the
 real activity.
 
+## The last 0.1% of a download
+
+Stock 4.1.x asks exactly one peer for each block. At the end of a download the last
+blocks wait for whichever peer holds them, and when that peer's request times out the
+same peer takes the block again in the same pulse. A download can then sit at 99.9% with
+full seeds connected until it is stopped and started (upstream issue
+[#8935](https://github.com/transmission/transmission/issues/8935); three downloads here
+on 2026-12-27).
+
+PR #9103 lets one more peer race for a block once every remaining block is requested. It
+targets `main`, so commit `4246c4cc9` is a hand port to 4.1.5's older wishlist. Different
+from the PR:
+
+- No refill right after a reject: 4.1.5 does not do that.
+- A late copy of a block we already have no longer stops reading from that peer. In
+  endgame such copies are common, and the blocks buffered behind one sat unread.
+- `e8f0ab508`, `ea649356e`: a peer whose request just timed out or was rejected skips that
+  block for its next two pulses, in the common pool too. Stock gives it straight back to the
+  same peer, and with two stalled peers on it an idle fast peer never got a turn.
+- `e8f0ab508`, `ea649356e`: webseeds get no endgame duplicates (their requests can't be
+  cancelled), and a banned webseed hands back the blocks it was fetching.
+
+[`endgame_run.sh`](endgame_run.sh) measures it: a fast seeder (4 MB/s), a very slow one
+(4 kB/s) and a leecher; results in `TEST_RESULTS.md`.
+
 ## Docker image (linuxserver base)
 
 `Dockerfile` builds the daemon on Alpine with the same flags as Alpine's own package
@@ -116,7 +143,7 @@ existing linuxserver container: same s6 setup, PUID/PGID, volumes and config.
 ```sh
 cd asyncmove
 ./prepare-source.sh                 # exports this branch + submodules to transmission-src.tar
-docker build -t local/transmission-asyncmove:4.1.5-3 .
+docker build -t local/transmission-asyncmove:4.1.5-4 .
 ```
 
 The pinned base is arm64 (`linux/arm64`); for amd64, set `--build-arg BASE=` to the
@@ -132,8 +159,9 @@ retired in favour of stock. The full diff against stock: `git diff 4.1.5 async-m
 
 | branch | upstream tag | linuxserver base (arm64 digest) | image tag | status |
 |--------|--------------|---------------------------------|-----------|--------|
-| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls377, `sha256:614730b08c3f…` | `local/transmission-asyncmove:4.1.5-3` | current: deployed 2026-12-27, same daemon on a refreshed base (live rclone-mount move, status while moving) |
-| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls376, `sha256:63cb095d7eba…` | `local/transmission-asyncmove:4.1.5-2` | kept for rollback: deployed 2026-12-20, same daemon on a refreshed base (live rclone-mount move, status while moving) |
+| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls377, `sha256:614730b08c3f…` | `local/transmission-asyncmove:4.1.5-4` | current: deployed 2026-12-28, adds the port of PR #9103 (unit tests, slow-seeder test, live rclone-mount move with status while moving) |
+| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls377, `sha256:614730b08c3f…` | `local/transmission-asyncmove:4.1.5-3` | kept for rollback: deployed 2026-12-27, same daemon on a refreshed base (live rclone-mount move, status while moving) |
+| `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls376, `sha256:63cb095d7eba…` | `local/transmission-asyncmove:4.1.5-2` | deployed 2026-12-20, same daemon on a refreshed base (live rclone-mount move, status while moving); image removed 2026-12-28 |
 | `async-move-4.1.5` | 4.1.5 (`004527f8d1`, 2026-12-07) | 4.1.5-r0-ls374, `sha256:906d88f5be23…` | `local/transmission-asyncmove:4.1.5-1` | built and tested 2026-12-13 (unit tests, live rclone-mount move, status while moving); image removed 2026-12-27 |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-5` | previous: reports status Download, not Seed, while a completion move is copying (2026-11-22); image removed 2026-12-27 |
 | `async-move-4.1.4` | 4.1.4 (`a6d907d9ea`, 2026-10-24) | 4.1.4-r0-ls370, `sha256:e0eb9f3a56e5…` | `local/transmission-asyncmove:4.1.4-4` | previous: same daemon as 4.1.4-2, rebuilt 2026-11-22 on linuxserver's refreshed base (OS packages); image removed |
