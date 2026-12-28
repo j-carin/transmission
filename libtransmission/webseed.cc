@@ -242,6 +242,9 @@ public:
         // flag all the pending tasks as dead
         std::for_each(std::begin(tasks), std::end(tasks), [](auto* task) { task->dead = true; });
         tasks.clear();
+
+        // Dead tasks never deliver, so nothing may count their blocks as held.
+        active_requests.set_has_none();
     }
 
     void ban() override

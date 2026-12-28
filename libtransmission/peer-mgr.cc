@@ -1358,10 +1358,19 @@ std::vector<tr_block_span_t> tr_peerMgrGetNextRequests(tr_torrent* torrent, tr_p
     {
         return {};
     }
+
+    // Webseeds never get endgame duplicates: their requests can't be cancelled,
+    // and a slow one would keep faster peers away from the last blocks.
+    auto const is_webseed = std::any_of(
+        std::begin(swarm.webseeds),
+        std::end(swarm.webseeds),
+        [peer](auto const& webseed) { return webseed.get() == peer; });
+
     return swarm.wishlist->next(
         numwant,
         [peer](tr_piece_index_t p) { return peer->has_piece(p); },
-        [peer](tr_block_index_t b) { return peer->active_requests.test(b); });
+        [peer, is_webseed](tr_block_index_t b)
+        { return is_webseed || peer->active_requests.test(b) || peer->is_refill_excluded(b); });
 }
 
 namespace

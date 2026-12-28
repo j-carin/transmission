@@ -422,6 +422,11 @@ public:
         }
     }
 
+    [[nodiscard]] bool is_refill_excluded(tr_block_index_t block) const noexcept override
+    {
+        return std::find(std::begin(dropped_requests_), std::end(dropped_requests_), block) != std::end(dropped_requests_);
+    }
+
     void set_choke(bool peer_is_choked) override
     {
         auto const now = tr_time();
@@ -720,6 +725,10 @@ private:
     bool client_sent_ltep_handshake_ = false;
 
     size_t desired_request_count_ = 0;
+
+    // Blocks whose request timed out or was rejected since the last pulse.
+    // See is_refill_excluded().
+    std::vector<tr_block_index_t> dropped_requests_;
 
     uint8_t ut_pex_id_ = 0;
     uint8_t ut_metadata_id_ = 0;
@@ -1661,6 +1670,7 @@ ReadResult tr_peerMsgsImpl::process_peer_message(uint8_t id, MessageReader& payl
                 if (auto const block = tor_.piece_loc(r.index, r.offset).block; active_requests.test(block))
                 {
                     active_requests.unset(block);
+                    dropped_requests_.push_back(block);
                     publish(tr_peer_event::GotRejected(tor_.block_info(), block));
                 }
             }
@@ -1927,6 +1937,7 @@ void tr_peerMsgsImpl::pulse()
     check_request_timeout(now_sec);
     update_desired_request_count();
     maybe_send_block_requests();
+    dropped_requests_.clear();
     maybe_send_metadata_requests(now_sec);
     fill_output_buffer(now_sec, now_msec);
 }
@@ -1997,6 +2008,7 @@ void tr_peerMsgsImpl::check_request_timeout(time_t const now)
         {
             // request timed out, discard
             cancel_block_request(block);
+            dropped_requests_.push_back(block);
             it = request_timeouts_.erase(it);
             continue;
         }

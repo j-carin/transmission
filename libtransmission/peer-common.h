@@ -238,6 +238,14 @@ struct tr_peer
     {
     }
 
+    // A block this peer should not be offered as an endgame duplicate right
+    // now, although it no longer holds it: its request for it just timed out
+    // or was rejected, and another peer should get the free slot first.
+    [[nodiscard]] virtual bool is_refill_excluded(tr_block_index_t /*block*/) const noexcept
+    {
+        return false;
+    }
+
     virtual void ban() = 0;
 
     tr_session* const session;
