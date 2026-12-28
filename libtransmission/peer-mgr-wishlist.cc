@@ -110,7 +110,8 @@ public:
 
     [[nodiscard]] std::vector<tr_block_span_t> next(
         size_t n_wanted_blocks,
-        std::function<bool(tr_piece_index_t)> const& peer_has_piece);
+        std::function<bool(tr_piece_index_t)> const& peer_has_piece,
+        std::function<bool(tr_block_index_t)> const& peer_has_active_request);
 
 private:
     TR_CONSTEXPR20 void dec_replication() noexcept
@@ -193,15 +194,17 @@ private:
                 break;
             }
 
-            auto& unreq = it_p->unrequested;
+            // empty when an endgame duplicate is requested
+            if (auto& unreq = it_p->unrequested; !std::empty(unreq))
+            {
+                auto it_b_end = std::end(unreq);
+                it_b_end = *std::prev(it_b_end) >= block_span.begin ? it_b_end : unreq.upper_bound(block_span.begin);
 
-            auto it_b_end = std::end(unreq);
-            it_b_end = *std::prev(it_b_end) >= block_span.begin ? it_b_end : unreq.upper_bound(block_span.begin);
+                auto it_b_begin = std::begin(unreq);
+                it_b_begin = *it_b_begin < block_span.end ? it_b_begin : unreq.upper_bound(block_span.end);
 
-            auto it_b_begin = std::begin(unreq);
-            it_b_begin = *it_b_begin < block_span.end ? it_b_begin : unreq.upper_bound(block_span.end);
-
-            unreq.erase(it_b_begin, it_b_end);
+                unreq.erase(it_b_begin, it_b_end);
+            }
 
             block = it_p->block_span.end;
 
@@ -209,8 +212,18 @@ private:
         }
     }
 
-    TR_CONSTEXPR20 void reset_block(tr_block_index_t block)
+    // A released block goes back in the pool only if something still needs
+    // it: not the client (already has it) and, in endgame, not a second
+    // requester (see other_requester_remains() -- can't gate this on
+    // is_endgame() itself, since that can go false from unrelated peer
+    // churn while this specific block still has two real requesters).
+    void reset_block(tr_block_index_t block)
     {
+        if (mediator_.client_has_block(block) || other_requester_remains(block, false))
+        {
+            return;
+        }
+
         if (auto it_p = find_by_block(block); it_p != std::end(candidates_))
         {
             it_p->unrequested.insert(block);
@@ -218,7 +231,7 @@ private:
         }
     }
 
-    TR_CONSTEXPR20 void reset_blocks_bitfield(tr_bitfield const& requests)
+    void reset_blocks_bitfield(tr_bitfield const& requests)
     {
         for (auto& candidate : candidates_)
         {
@@ -230,7 +243,8 @@ private:
 
             for (auto i = end; i > begin; --i)
             {
-                if (auto const block = i - 1U; requests.test(block))
+                auto const block = i - 1U;
+                if (requests.test(block) && !mediator_.client_has_block(block) && !other_requester_remains(block, true))
                 {
                     candidate.unrequested.insert(block);
                 }
@@ -238,6 +252,16 @@ private:
         }
 
         std::sort(std::begin(candidates_), std::end(candidates_));
+    }
+
+    // self_bit_still_set: reset_block()'s caller already cleared its own bit
+    // before calling; reset_blocks_bitfield()'s has not, so it always counts
+    // as one requester. A webseed holding the block always counts as "other
+    // requester remains", since it can't be re-requested elsewhere anyway.
+    [[nodiscard]] bool other_requester_remains(tr_block_index_t const block, bool const self_bit_still_set) const
+    {
+        return mediator_.is_requested_by_webseed(block) ||
+            mediator_.count_active_requests(block) > (self_bit_still_set ? 1U : 0U);
     }
 
     // ---
@@ -253,7 +277,7 @@ private:
 
     // ---
 
-    TR_CONSTEXPR20 void peer_disconnect(tr_bitfield const& have, tr_bitfield const& requests)
+    void peer_disconnect(tr_bitfield const& have, tr_bitfield const& requests)
     {
         dec_replication_bitfield(have);
         reset_blocks_bitfield(requests);
@@ -574,7 +598,8 @@ Wishlist::Impl::Impl(Mediator& mediator_in)
 
 std::vector<tr_block_span_t> Wishlist::Impl::next(
     size_t const n_wanted_blocks,
-    std::function<bool(tr_piece_index_t)> const& peer_has_piece)
+    std::function<bool(tr_piece_index_t)> const& peer_has_piece,
+    std::function<bool(tr_block_index_t)> const& peer_has_active_request)
 {
     if (n_wanted_blocks == 0U)
     {
@@ -605,8 +630,44 @@ std::vector<tr_block_span_t> Wishlist::Impl::next(
         std::copy_n(std::rbegin(candidate.unrequested), n_to_add, std::back_inserter(blocks));
     }
 
-    // Ensure the list of blocks are sorted
-    // The list needs to be unique as well, but that should come naturally
+    // Once every remaining block is already requested, let one more peer
+    // race for it instead of sitting idle. The count below is only checked
+    // here, in endgame, to keep the normal path above cheap.
+    if (std::size(blocks) < n_wanted_blocks && mediator_.is_endgame())
+    {
+        for (auto const& candidate : candidates_)
+        {
+            if (std::size(blocks) >= n_wanted_blocks)
+            {
+                break;
+            }
+
+            if (candidate.replication == 0 || !peer_has_piece(candidate.piece))
+            {
+                continue;
+            }
+
+            for (auto [block, end] = candidate.block_span; block < end && std::size(blocks) < n_wanted_blocks; ++block)
+            {
+                if (candidate.unrequested.contains(block) || mediator_.client_has_block(block) ||
+                    (peer_has_active_request && peer_has_active_request(block)))
+                {
+                    continue;
+                }
+
+                if (mediator_.is_requested_by_webseed(block) || mediator_.count_active_requests(block) >= 2U)
+                {
+                    continue;
+                }
+
+                blocks.push_back(block);
+            }
+        }
+    }
+
+    // Endgame can append blocks out of piece order, so sort. No dedupe
+    // needed: it only considers blocks already absent from unrequested, so
+    // the two phases never pick the same one.
     std::sort(std::begin(blocks), std::end(blocks));
     return make_spans(blocks);
 }
@@ -645,7 +706,8 @@ Wishlist::~Wishlist() = default;
 
 std::vector<tr_block_span_t> Wishlist::next(
     size_t const n_wanted_blocks,
-    std::function<bool(tr_piece_index_t)> const& peer_has_piece)
+    std::function<bool(tr_piece_index_t)> const& peer_has_piece,
+    std::function<bool(tr_block_index_t)> const& peer_has_active_request)
 {
-    return impl_->next(n_wanted_blocks, peer_has_piece);
+    return impl_->next(n_wanted_blocks, peer_has_piece, peer_has_active_request);
 }

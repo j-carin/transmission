@@ -382,6 +382,9 @@ public:
         [[nodiscard]] bool client_has_block(tr_block_index_t block) const override;
         [[nodiscard]] bool client_has_piece(tr_piece_index_t piece) const override;
         [[nodiscard]] bool client_wants_piece(tr_piece_index_t piece) const override;
+        [[nodiscard]] bool is_endgame() const override;
+        [[nodiscard]] uint8_t count_active_requests(tr_block_index_t block) const override;
+        [[nodiscard]] bool is_requested_by_webseed(tr_block_index_t block) const override;
         [[nodiscard]] bool is_sequential_download() const override;
         [[nodiscard]] tr_piece_index_t sequential_download_from_piece() const override;
         [[nodiscard]] size_t count_piece_replication(tr_piece_index_t piece) const override;
@@ -1018,6 +1021,42 @@ bool tr_swarm::WishlistMediator::client_wants_piece(tr_piece_index_t piece) cons
     return tor_.piece_is_wanted(piece);
 }
 
+bool tr_swarm::WishlistMediator::is_endgame() const
+{
+    auto const op = [](uint64_t acc, auto const& peer)
+    {
+        return acc + peer->active_req_count(TR_CLIENT_TO_PEER);
+    };
+    auto const n_active = std::accumulate(std::begin(swarm_.peers), std::end(swarm_.peers), uint64_t{}, op) +
+        std::accumulate(std::begin(swarm_.webseeds), std::end(swarm_.webseeds), uint64_t{}, op);
+
+    return n_active * tr_block_info::BlockSize >= tor_.left_until_done();
+}
+
+uint8_t tr_swarm::WishlistMediator::count_active_requests(tr_block_index_t block) const
+{
+    auto n_requesters = uint8_t{};
+    for (auto const& peer : swarm_.peers)
+    {
+        if (peer->active_requests.test(block) && ++n_requesters >= 2U)
+        {
+            break;
+        }
+    }
+
+    return n_requesters;
+}
+
+bool tr_swarm::WishlistMediator::is_requested_by_webseed(tr_block_index_t block) const
+{
+    // HTTP webseeds cannot receive BitTorrent CANCEL messages, so a block
+    // a webseed is already requesting is never a candidate for anyone else.
+    return std::any_of(
+        std::begin(swarm_.webseeds),
+        std::end(swarm_.webseeds),
+        [block](auto const& webseed) { return webseed->active_requests.test(block); });
+}
+
 bool tr_swarm::WishlistMediator::is_sequential_download() const
 {
     return tor_.is_sequential_download();
@@ -1319,7 +1358,10 @@ std::vector<tr_block_span_t> tr_peerMgrGetNextRequests(tr_torrent* torrent, tr_p
     {
         return {};
     }
-    return swarm.wishlist->next(numwant, [peer](tr_piece_index_t p) { return peer->has_piece(p); });
+    return swarm.wishlist->next(
+        numwant,
+        [peer](tr_piece_index_t p) { return peer->has_piece(p); },
+        [peer](tr_block_index_t b) { return peer->active_requests.test(b); });
 }
 
 namespace

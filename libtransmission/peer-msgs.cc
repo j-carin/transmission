@@ -1714,8 +1714,11 @@ ReadResult tr_peerMsgsImpl::read_piece_data(MessageReader& payload)
 
     if (tor_.has_block(block))
     {
+        // Common in endgame: another peer was faster and our cancel crossed this
+        // copy. Drop it and keep reading; ReadState::Err would leave the blocks
+        // buffered behind it unread until this peer sends more.
         logtrace(this, fmt::format("got completed block {:d} ({:d}:{:d}->{:d})", block, piece, offset, len));
-        return { ReadState::Err, len };
+        return { ReadState::Now, len };
     }
 
     if (auto const block_loc = tor_.block_loc(block); !tor_.piece_is_wanted(block_loc.piece))

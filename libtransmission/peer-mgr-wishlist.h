@@ -33,6 +33,13 @@ public:
         [[nodiscard]] virtual bool client_has_block(tr_block_index_t block) const = 0;
         [[nodiscard]] virtual bool client_has_piece(tr_piece_index_t piece) const = 0;
         [[nodiscard]] virtual bool client_wants_piece(tr_piece_index_t piece) const = 0;
+        [[nodiscard]] virtual bool is_endgame() const = 0;
+        // Requesters among connected BitTorrent peers, capped at 2 since that's
+        // the wishlist's max. Does not count webseeds; see is_requested_by_webseed().
+        [[nodiscard]] virtual uint8_t count_active_requests(tr_block_index_t block) const = 0;
+        // Webseeds can't receive BitTorrent CANCEL messages, so a block they're
+        // holding is always treated as saturated, separate from the peer count.
+        [[nodiscard]] virtual bool is_requested_by_webseed(tr_block_index_t block) const = 0;
         [[nodiscard]] virtual bool is_sequential_download() const = 0;
         [[nodiscard]] virtual tr_piece_index_t sequential_download_from_piece() const = 0;
         [[nodiscard]] virtual size_t count_piece_replication(tr_piece_index_t piece) const = 0;
@@ -81,7 +88,8 @@ public:
     // the next blocks that we should request from a peer
     [[nodiscard]] std::vector<tr_block_span_t> next(
         size_t n_wanted_blocks,
-        std::function<bool(tr_piece_index_t)> const& peer_has_piece);
+        std::function<bool(tr_piece_index_t)> const& peer_has_piece,
+        std::function<bool(tr_block_index_t)> const& peer_has_active_request = {});
 
 private:
     class Impl;
