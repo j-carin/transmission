@@ -250,6 +250,10 @@ public:
     void ban() override
     {
         is_banned_ = true;
+
+        // hand the blocks it was fetching back, or nobody requests them again
+        on_rejection({ 0U, tor.block_count() });
+
         stop();
     }
 

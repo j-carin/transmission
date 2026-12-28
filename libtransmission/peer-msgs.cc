@@ -424,7 +424,11 @@ public:
 
     [[nodiscard]] bool is_refill_excluded(tr_block_index_t block) const noexcept override
     {
-        return std::find(std::begin(dropped_requests_), std::end(dropped_requests_), block) != std::end(dropped_requests_);
+        auto const contains = [block](auto const& blocks)
+        {
+            return std::find(std::begin(blocks), std::end(blocks), block) != std::end(blocks);
+        };
+        return contains(dropped_requests_) || contains(dropped_requests_prev_);
     }
 
     void set_choke(bool peer_is_choked) override
@@ -726,9 +730,11 @@ private:
 
     size_t desired_request_count_ = 0;
 
-    // Blocks whose request timed out or was rejected since the last pulse.
-    // See is_refill_excluded().
+    // Blocks whose request timed out or was rejected, in this pulse and in the
+    // one before. Peers are pulsed in a new random order every time, so it takes
+    // two for every other peer to have had its turn. See is_refill_excluded().
     std::vector<tr_block_index_t> dropped_requests_;
+    std::vector<tr_block_index_t> dropped_requests_prev_;
 
     uint8_t ut_pex_id_ = 0;
     uint8_t ut_metadata_id_ = 0;
@@ -1937,6 +1943,7 @@ void tr_peerMsgsImpl::pulse()
     check_request_timeout(now_sec);
     update_desired_request_count();
     maybe_send_block_requests();
+    std::swap(dropped_requests_, dropped_requests_prev_);
     dropped_requests_.clear();
     maybe_send_metadata_requests(now_sec);
     fill_output_buffer(now_sec, now_msec);
@@ -1976,7 +1983,36 @@ void tr_peerMsgsImpl::maybe_send_block_requests()
     TR_ASSERT(!client_is_choked());
 
     auto const n_wanted = desired_request_count_ - n_active;
-    if (auto const requests = tr_peerMgrGetNextRequests(&tor_, this, n_wanted); !std::empty(requests))
+    auto requests = tr_peerMgrGetNextRequests(&tor_, this, n_wanted);
+
+    // A block this peer just let go of may be back in the common pool; leave
+    // it there for another peer.
+    if (!std::empty(dropped_requests_) || !std::empty(dropped_requests_prev_))
+    {
+        auto kept = std::vector<tr_block_span_t>{};
+        for (auto const& [begin, end] : requests)
+        {
+            for (auto block = begin; block < end; ++block)
+            {
+                if (is_refill_excluded(block))
+                {
+                    continue;
+                }
+
+                if (!std::empty(kept) && kept.back().end == block)
+                {
+                    ++kept.back().end;
+                }
+                else
+                {
+                    kept.push_back({ block, block + 1U });
+                }
+            }
+        }
+        requests = std::move(kept);
+    }
+
+    if (!std::empty(requests))
     {
         request_blocks(std::data(requests), std::size(requests));
     }
